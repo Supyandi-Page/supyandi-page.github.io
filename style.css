@@ -143,3 +143,6 @@ body>footer{color:#24418f}
 .j-sound[hidden]{display:none}.j-sound:hover{background:#071c68}.j-sound span{min-width:72px;text-align:left}.j-sound[aria-pressed=true] .x,.j-sound[aria-pressed=false] .w{display:none}
 .flat .j-sound{position:fixed}@media(max-width:760px){.j-sound{top:14px;right:136px}}
 @media(max-width:400px){.j-bar{gap:2px}.j-bar>button{min-width:78px}.j-dots button{width:21px}}
+/* browsers without 3D: the stops become a plain list */
+.flat .j-vig{position:fixed}.flat .j-sky,.flat .j-gl{display:none}
+.flat .j-card,.flat .j-card.end{position:relative!important;inset:auto!important}.flat .j-card.end{padding:24px 0}
