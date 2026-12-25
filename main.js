@@ -75,3 +75,20 @@ if (jy) {
     if (e.key === 'Tab') { const f = [...jy.querySelectorAll('a,button')].filter(x => !x.disabled && !x.closest('[inert]') && x.offsetParent && getComputedStyle(x).visibility !== 'hidden'); const i = f.indexOf(document.activeElement); if (e.shiftKey ? i <= 0 : i === f.length - 1) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); } }
   });
 }
+
+// education and contact: play the entrance once, when the section comes into view
+{
+  const list = document.querySelectorAll('.ed,.ce');
+  if (list.length && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('js');
+    const go = s => {
+      s.classList.add('go');
+      const n = s.querySelector('[data-n]');
+      if (!n || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+      const v = +n.dataset.n, t0 = performance.now() + 800;
+      (function f(t) { const p = Math.min(1, Math.max(0, (t - t0) / 1100)); n.textContent = (v * (1 - (1 - p) ** 3)).toFixed(2); if (p < 1) requestAnimationFrame(f); })(performance.now());
+    };
+    const seen = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) { seen.unobserve(x.target); go(x.target); } }), { threshold: 0.2 });
+    list.forEach(s => seen.observe(s));
+  }
+}
