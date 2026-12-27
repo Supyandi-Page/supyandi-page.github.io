@@ -24,15 +24,24 @@ for (const r of document.querySelectorAll('.rail')) {
 for (const f of document.querySelectorAll('.chips[data-for]')) f.onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
   for (const x of f.children) x.setAttribute('aria-pressed', x === b);
-  for (const i of document.getElementById(f.dataset.for).children) i.hidden = b.value !== 'all' && i.dataset.k !== b.value;
+  for (const i of document.getElementById(f.dataset.for).children) i.hidden = b.value === 'all' ? 'only' in i.dataset : i.dataset.k !== b.value;
 };
 
 // Work samples: a first page, then everything
 const wk = document.getElementById('works'), mw = document.querySelector('.mw');
 if (wk && mw) {
+  // Order: the strongest works first (by cover file, 'articles' = the PU data stories), then other covers, then works without a cover
+  const TOP = ['w-pangan', 'bis-2026', 'w-dtsen', 'bis-2025', 'w-politicisation', 'w-nihr', 'w-incident', 'articles', 'w-security', 'w-interview', 'w-rakor', 'w-onedata-policy'];
+  const rank = c => {
+    if ('only' in c.dataset) return 300;
+    const i = c.querySelector('.cv img'); if (!i) return 200;
+    const n = TOP.indexOf(c.dataset.k === 'article' ? 'articles' : i.getAttribute('src').split('/').pop().replace(/\.\w+$/, ''));
+    return n < 0 ? 100 : n;
+  };
+  wk.append(...[...wk.children].sort((a, b) => rank(a) - rank(b)));
   wk.classList.add('short');
   mw.onclick = () => { wk.classList.remove('short'); mw.hidden = true; };
-  document.querySelector('.chips[data-for=works]').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { const all = b.value === 'all'; wk.classList.toggle('short', all); mw.hidden = !all; const n = document.getElementById('pknote'); if (n) n.hidden = b.value !== 'pkn'; } });
+  document.querySelector('.chips[data-for=works]').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { const all = b.value === 'all'; wk.classList.toggle('short', all); mw.hidden = !all; const n = document.getElementById('pknote'); if (n) n.hidden = b.value !== 'pkn'; const r = document.getElementById('arnote'); if (r) r.hidden = b.value !== 'article'; } });
 }
 
 // Photo viewer
@@ -91,4 +100,33 @@ if (jy) {
     const seen = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) { seen.unobserve(x.target); go(x.target); } }), { threshold: 0.2 });
     list.forEach(s => seen.observe(s));
   }
+}
+
+// Entrance motion: [what, move]. Education and contact have their own, above.
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+  const moves = [
+    ['.ph .in>div', 'left'], ['.ph img', 'right'],
+    ['.panel:not(.ed):not(.ce) h2,.panel:not(.ed):not(.ce) .lead,.chips,.gh,h3.gr,.jump,.ctl,.xw,.also,.nx a', 'up'],
+    ['#caps>*', 'turn'], ['#jobs>*', 'deal'],
+    ['.w .cv', 'open'], ['.w>:not(.cv)', 'up'],
+    ['#certs li', 'row'], ['.post figure', 'pin'],
+    ['.wall button', 'pop'], ['.nums>div', 'pop'], ['.duo>*', 'pop'],
+    ['.tm>div,div.gr>div,.tl>div,.sv>div,.ds>div', 'up'],
+    ['.area.r .pic', 'right'], ['.area:not(.r) .pic', 'left'], ['.area li,.how p', 'up'],
+    ['.bar i', 'bar'], ['.nm', 'open'],
+  ];
+  const count = b => {
+    const m = b.textContent.match(/^(\D*)(\d+(?:\.\d+)?)(\D*)$/); if (!m) return;
+    const end = b.textContent, v = +m[2], dp = (m[2].split('.')[1] || '').length, t0 = performance.now();
+    b.style.minWidth = b.offsetWidth + 'px';
+    (function f(t) { const p = Math.min(1, Math.max(0, (t - t0) / 1100)); b.textContent = p < 1 ? m[1] + (v * (1 - (1 - p) ** 3)).toFixed(dp) + m[3] : end; if (p < 1) requestAnimationFrame(f); })(t0);
+  };
+  const io = new IntersectionObserver(es => {
+    let n = 0;
+    for (const { isIntersecting, target: e } of es) if (isIntersecting) {
+      io.unobserve(e); e.style.setProperty('--a-wait', Math.min(n++, 8) * .07 + 's'); e.classList.add('a-on');
+      const b = e.matches('.nums>div') && e.querySelector('b'); if (b) count(b);
+    }
+  }, { rootMargin: '0px 0px -5% 0px', threshold: .05 });
+  for (const [what, move] of moves) for (const e of document.querySelectorAll(what)) if (!e.dataset.a && !e.closest('#journey,dialog,.ed,.ce')) { e.dataset.a = move; io.observe(e); }
 }
