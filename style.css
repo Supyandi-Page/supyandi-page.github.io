@@ -105,14 +105,14 @@ body>footer{color:#24418f}
 @media(min-width:761px){.hero .tr{width:max-content!important;max-width:calc(30*var(--u))}.hero .tr p{max-width:300px}}
 @media(max-width:760px){.hero .hb{flex-wrap:wrap}}
 /* Explore My Journey */
-#journey{--ink:#0b1b4d;position:fixed;inset:0;z-index:50;overflow:hidden;background:#1a4fe0;color:#fff;--u:min(1vw,1.5svh);font:400 17px/1.5 var(--b);animation:jin .25s}
+#journey{--ink:#0b1b4d;position:fixed;inset:0;z-index:50;overflow:hidden;background:#1a4fe0;color:#fff;--u:min(1vw,1.5svh);--w:min(1vw,1.88svh);font:400 17px/1.5 var(--b);animation:jin .25s}
 @keyframes jin{from{opacity:0}}
 #journey[hidden]{display:none}#journey *{box-sizing:border-box}.j-vig,.j-sky,.j-gl,.j-hero{position:absolute;inset:0}
 .j-vig{background:radial-gradient(60% 70% at 50% 45%,#3b78ff,#1a4fe0 55%,#1240c4)}
 .j-sky{background:linear-gradient(#1d55ea 0,#4d8bff 30%,#a5c8ff 46%,#7fb0ff 54%,#1a50e6 80%);opacity:0}
 .j-gl canvas{width:100%;height:100%;display:block}.j-hero{pointer-events:none}
-.j-name{position:absolute;left:0;right:0;top:calc(6.2*var(--u) + 24px);margin:0;text-align:center;font:850 calc(17.6*var(--u))/1 var(--d);font-stretch:125%;letter-spacing:-.065em;white-space:nowrap;transform-origin:50% 60%}
-.j-photo{position:absolute;left:50%;top:calc(13.6*var(--u) + 24px);height:calc(70*var(--u));max-width:none;transform:translateX(-50%);transform-origin:50% 30%}
+.j-name{position:absolute;left:0;right:0;top:max(calc(4.6*var(--u) + 24px),74px);margin:0;text-align:center;font:850 calc(17.6*var(--w))/1 var(--d);font-stretch:125%;letter-spacing:-.065em;white-space:nowrap;transform-origin:50% 60%}
+.j-photo{position:absolute;left:50%;top:calc(13.2*var(--u) + 24px);height:calc(70*var(--u));max-width:none;transform:translateX(-50%);transform-origin:50% 30%}
 .j-pin{position:absolute;left:0;top:0;opacity:0;pointer-events:none}.j-pin b{position:absolute;transform:translate(-50%,-100%);background:#fff;color:var(--ink);font:700 15px var(--d);padding:6px 13px;border-radius:99px;white-space:nowrap}
 .j-pin.up b{transform:translate(-50%,-170%)}.j-pin.rt b{transform:translate(4px,-60%)}.j-pin.jk b{transform:translate(-20%,-150%)}.j-pin.tg b{transform:translate(-106%,-40%)}.j-pin.dn b{transform:translate(-108%,-20%)}
 .j-card{position:absolute;z-index:3;top:calc(50% - 20px);width:min(470px,38vw);transform:translateY(calc(-50% + var(--y,0px)));opacity:0;background:#fff;color:var(--ink);border-radius:28px;padding:32px 34px 34px}
